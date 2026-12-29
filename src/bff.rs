@@ -2794,8 +2794,8 @@ pub async fn actors_list(State(state): State<AppState>, headers: HeaderMap) -> R
         actors.push(json!({
             "name": name,
             "hive_id": hive_id,
-            "argus_id": argus_by_name.get(&name).and_then(&record_id).unwrap_or_default(),
-            "patroclus_id": patroclus_by_name.get(&name).and_then(&record_id).unwrap_or_default(),
+            "argus_id": argus_by_name.get(&name).and_then(record_id).unwrap_or_default(),
+            "patroclus_id": patroclus_by_name.get(&name).and_then(record_id).unwrap_or_default(),
             "status": row.get("status").cloned().unwrap_or_else(|| json!("active")),
         }));
     }
@@ -2812,7 +2812,7 @@ pub async fn actors_list(State(state): State<AppState>, headers: HeaderMap) -> R
             "name": name,
             "hive_id": Value::Null,
             "argus_id": record_id(row).unwrap_or_default(),
-            "patroclus_id": patroclus_by_name.get(name).and_then(&record_id).unwrap_or_default(),
+            "patroclus_id": patroclus_by_name.get(name).and_then(record_id).unwrap_or_default(),
             "status": row.get("status").cloned().unwrap_or_else(|| json!("active")),
         }));
     }
